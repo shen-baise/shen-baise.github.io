@@ -3,100 +3,284 @@
   <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <meta name="description" content="Jie Liu is an undergraduate student at the School of Cyber Science and Technology, Sun Yat-sen University, interested in safe and memorable AI agents.">
-    <title>Jie Liu — Agent Safety &amp; Memory</title>
+    <meta name="description" content="Jie Liu — Undergraduate researcher at Sun Yat-sen University focusing on Agent Safety and Agent Memory.">
+    <title>Jie Liu — Agent Safety &amp; Agent Memory</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&family=Noto+Sans+SC:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="styles.css">
+    <script src="script.js" defer></script>
   </head>
   <body>
-    <div class="page-shell">
-      <header class="site-header">
-        <a class="brand" href="#top" aria-label="Lucifer home"><span class="brand-mark">🏠</span><span>Lucifer</span></a>
-        <nav aria-label="Main navigation">
-          <a href="#about">About</a>
-          <a href="#education">Education</a>
-          <a href="#research">Research</a>
-          <a href="#contact">Contact</a>
+    <canvas id="snow-canvas" class="snow-canvas" aria-hidden="true"></canvas>
+
+    <header class="site-header">
+      <div class="header-inner">
+        <a class="brand" href="#top" aria-label="Lucifer in the house">
+          <span class="brand-dot" aria-hidden="true"></span>
+          <span class="brand-name">Lucifer in the house</span>
+        </a>
+
+        <nav class="site-nav" aria-label="Main navigation">
+          <a href="#about" data-i18n="nav.about">About</a>
+          <a href="#news" data-i18n="nav.news">News</a>
+          <a href="#research" data-i18n="nav.research">Research</a>
+          <a href="#publications" data-i18n="nav.publications">Publications</a>
+          <a href="#internships" data-i18n="nav.internships">Internships</a>
+          <a href="#education" data-i18n="nav.education">Education</a>
         </nav>
-        <span class="welcome">welcome to Lucifer’s house 🏠</span>
-      </header>
 
-      <main id="top">
-        <section class="hero" aria-labelledby="hero-title">
-          <div class="hero-copy">
-            <p class="eyebrow"><span>✦</span> Hello, I’m Jie <span class="wave">👋</span></p>
-            <h1 id="hero-title">Making agents<br><em>safer &amp; smarter.</em></h1>
-            <p class="hero-summary">An undergraduate researcher curious about what AI agents should remember, what they should forget, and how we can keep them safe along the way.</p>
-            <div class="hero-links">
-              <a class="bubble-link" href="#research">See what I’m exploring <span>↓</span></a>
-              <a class="plain-link" href="mailto:liuj869@mail2.sysu.edu.cn">Say hello <span>↗</span></a>
+        <div class="lang-switch" role="group" aria-label="Language switch">
+          <button type="button" class="lang-btn is-active" data-lang="en" aria-pressed="true">EN</button>
+          <button type="button" class="lang-btn" data-lang="zh" aria-pressed="false">中文</button>
+        </div>
+      </div>
+    </header>
+
+    <div class="page-grid" id="top">
+      <aside class="profile-sidebar" aria-label="Profile card">
+        <div class="profile-card">
+          <div class="profile-banner" aria-hidden="true">
+            <svg class="banner-orbit" viewBox="0 0 320 96" fill="none" preserveAspectRatio="none">
+              <circle cx="268" cy="18" r="56" stroke="currentColor" stroke-opacity="0.16" stroke-width="1"/>
+              <circle cx="268" cy="18" r="88" stroke="currentColor" stroke-opacity="0.1" stroke-width="1" stroke-dasharray="3 5"/>
+              <circle cx="48" cy="76" r="40" stroke="currentColor" stroke-opacity="0.11" stroke-width="1"/>
+              <path d="M236 30 L240 30 M238 28 L238 32" stroke="currentColor" stroke-opacity="0.35" stroke-width="1.3" stroke-linecap="round"/>
+              <path d="M286 58 L292 58 M289 55 L289 61" stroke="currentColor" stroke-opacity="0.35" stroke-width="1.3" stroke-linecap="round"/>
+            </svg>
+          </div>
+
+          <div class="profile-inner">
+            <div class="profile-header-block">
+              <div class="avatar-frame">
+                <img src="src/shenbaise.jpg" alt="Jie Liu portrait illustration" width="240" height="240">
+              </div>
+              <div class="profile-identity">
+                <h1 class="profile-name" data-i18n="profile.name">Jie Liu</h1>
+                <p class="profile-handle" data-i18n="profile.handle">Lucifer · 刘杰</p>
+                <p class="profile-role" data-i18n="profile.role">Undergraduate Researcher</p>
+                <p class="profile-affiliation" data-i18n-html="profile.affiliation">
+                  School of Cyber Science &amp; Technology<br>Sun Yat-sen University
+                </p>
+              </div>
             </div>
-          </div>
-          <div class="hero-art">
-            <div class="avatar-card">
-              <span class="sticker sticker-star">✦</span>
-              <span class="sticker sticker-heart">♡</span>
-              <img src="src/shenbaise.jpg" alt="Illustrated winter character avatar" width="432" height="432">
-              <span class="avatar-caption">A little curious<br><b>every day.</b></span>
+
+            <div class="focus-tags" aria-label="Research topics">
+              <span class="topic-tag" data-i18n="profile.tagSafety">Agent Safety</span>
+              <span class="topic-tag" data-i18n="profile.tagMemory">Agent Memory</span>
             </div>
-            <span class="orbit-note">currently thinking about<br><strong>memory &amp; trust</strong> 🧠</span>
+
+            <ul class="contact-list">
+              <li class="contact-item">
+                <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/>
+                  <circle cx="12" cy="10" r="3"/>
+                </svg>
+                <span data-i18n="profile.location">Shenzhen, China</span>
+              </li>
+              <li class="contact-item">
+                <a class="contact-anchor" href="mailto:liuj869@mail2.sysu.edu.cn">
+                  <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <rect width="20" height="16" x="2" y="4" rx="2"/>
+                    <path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/>
+                  </svg>
+                  <span>liuj869@mail2.sysu.edu.cn</span>
+                </a>
+              </li>
+              <li class="contact-item">
+                <a class="contact-anchor" href="https://github.com/shen-baise" target="_blank" rel="noreferrer">
+                  <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M15 22v-4a4.8 4.8 0 0 0-1-3.5c3 0 6-2 6-5.5.08-1.25-.27-2.48-1-3.5.28-1.15.28-2.35 0-3.5 0 0-1 0-3 1.5-2.64-.5-5.36-.5-8 0C6 2 5 2 5 2c-.3 1.15-.3 2.35 0 3.5A5.403 5.403 0 0 0 4 9c0 3.5 3 5.5 6 5.5-.39.49-.68 1.05-.85 1.65-.17.6-.22 1.23-.15 1.85v4"/>
+                    <path d="M9 18c-4.51 2-5-2-7-2"/>
+                  </svg>
+                  <span>github.com/shen-baise</span>
+                </a>
+              </li>
+            </ul>
+          </div>
+        </div>
+      </aside>
+
+      <main class="content-stream">
+        <section class="section-block hero-block" id="about" aria-labelledby="about-heading">
+          <p class="section-kicker" data-i18n="about.kicker">About</p>
+          <h2 class="hero-thesis" id="about-heading" data-i18n-html="about.thesis">
+            Designing AI agents with <em>reliable boundaries</em> and <em>disciplined memory.</em>
+          </h2>
+          <div class="bio-prose">
+            <p data-i18n-html="about.p1">
+              I am an undergraduate researcher at the <strong>School of Cyber Science and Technology, Sun Yat-sen University</strong>. My work sits at the intersection of security and autonomous intelligence, examining how language-model agents behave when granted persistent context and real-world tools.
+            </p>
+            <p data-i18n-html="about.p2">
+              Currently, I focus on <strong>Agent Safety</strong> and <strong>Agent Memory</strong>—investigating how agents resist adversarial manipulation, govern what they retain or forget, and transfer capabilities efficiently across architectures.
+            </p>
           </div>
         </section>
 
-        <section class="quick-facts" aria-label="Profile details">
-          <div><span>based in</span><strong>Shenzhen, China 🌤</strong></div>
-          <div><span>studying at</span><strong>Sun Yat-sen University</strong></div>
-          <div><span>school</span><strong>Cyber Science &amp; Technology</strong></div>
-        </section>
-
-        <section class="content-section about-section" id="about" aria-labelledby="about-title">
-          <div class="section-marker"><span>01</span><span>about me</span></div>
-          <div class="section-copy">
-            <h2 id="about-title">Hi there! I’m exploring the space where <em>security</em> meets <em>intelligence.</em></h2>
-            <p class="large-copy">I’m an undergraduate student at the School of Cyber Science and Technology, Sun Yat-sen University. I like learning by asking small questions about big systems, then building things to see what happens.</p>
-            <p class="aside-note">No grand claims yet — just good questions,<br>careful experiments, and plenty of notes ✍️</p>
+        <section class="section-block" id="news" aria-labelledby="news-heading">
+          <div class="section-head">
+            <h2 class="section-title" id="news-heading" data-i18n="news.title">News</h2>
+          </div>
+          <div class="card news-card">
+            <ul class="news-list">
+              <li class="news-row">
+                <span class="timeline-dot dot-ant" aria-hidden="true"></span>
+                <span class="mono-badge badge-ant">2026.12</span>
+                <p data-i18n-html="news.item1">
+                  Joining <strong>Ant Group</strong> as an intern (2026.12 – 2027.XX).
+                </p>
+              </li>
+              <li class="news-row">
+                <span class="timeline-dot dot-aaai" aria-hidden="true"></span>
+                <span class="mono-badge badge-aaai">AAAI '27</span>
+                <p data-i18n-html="news.item2">
+                  My paper <em>“Efficient Cross-Architecture Knowledge Transfer for Low-Resource LLMs”</em> has been accepted to <strong>AAAI 2027</strong>.
+                </p>
+              </li>
+            </ul>
           </div>
         </section>
 
-        <section class="content-section education-section" id="education" aria-labelledby="education-title">
-          <div class="section-marker"><span>02</span><span>education</span></div>
-          <div class="section-copy">
-            <h2 id="education-title">Where I’m<br><em>learning &amp; growing.</em></h2>
-            <div class="education-list">
-              <a class="education-item" href="https://www.sysu.edu.cn/" target="_blank" rel="noreferrer">
-                <span class="education-years">2023.09 — 2027.06</span>
-                <span class="education-detail"><strong>Undergraduate student</strong><small>School of Cyber Science and Technology · Sun Yat-sen University</small></span>
-                <span class="education-arrow" aria-hidden="true">↗</span>
-              </a>
-              <a class="education-item" href="https://www.sysu.edu.cn/" target="_blank" rel="noreferrer">
-                <span class="education-years">2027 — 2030</span>
-                <span class="education-detail"><strong>Graduate study</strong><small>Sun Yat-sen University</small></span>
-                <span class="education-arrow" aria-hidden="true">↗</span>
-              </a>
+        <section class="section-block" id="research" aria-labelledby="research-heading">
+          <div class="section-head">
+            <h2 class="section-title" id="research-heading" data-i18n="research.title">Research Interests</h2>
+          </div>
+          <div class="research-grid">
+            <article class="card research-card research-card--safety">
+              <svg class="card-watermark" viewBox="0 0 120 120" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                <path d="M60 14L98 30v26c0 27-16 44-38 52-22-8-38-25-38-52V30L60 14Z"/>
+                <path d="m45 60 10 10 20-20"/>
+              </svg>
+              <div class="research-card-top">
+                <div class="research-icon" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10Z"/>
+                    <path d="m9 12 2 2 4-4"/>
+                  </svg>
+                </div>
+                <span class="research-kicker" data-i18n="research.safety.kicker">Trust &amp; Guardrails</span>
+              </div>
+              <h3 data-i18n="research.safety.title">Agent Safety</h3>
+              <p data-i18n="research.safety.desc">
+                Establishing verifiable safety boundaries and alignment in tool-using, multi-step agents—covering prompt-injection resilience, execution guardrails, and trustworthy decision-making under uncertainty.
+              </p>
+            </article>
+
+            <article class="card research-card research-card--memory">
+              <svg class="card-watermark" viewBox="0 0 120 120" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                <ellipse cx="60" cy="30" rx="34" ry="12"/>
+                <path d="M26 30v60c0 6.6 15.2 12 34 12s34-5.4 34-12V30"/>
+                <path d="M26 60c0 6.6 15.2 12 34 12s34-5.4 34-12"/>
+              </svg>
+              <div class="research-card-top">
+                <div class="research-icon" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                    <ellipse cx="12" cy="5" rx="9" ry="3"/>
+                    <path d="M3 5v14c0 1.66 4 3 9 3s9-1.34 9-3V5"/>
+                    <path d="M3 12c0 1.66 4 3 9 3s9-1.34 9-3"/>
+                  </svg>
+                </div>
+                <span class="research-kicker" data-i18n="research.memory.kicker">Retention &amp; Context</span>
+              </div>
+              <h3 data-i18n="research.memory.title">Agent Memory</h3>
+              <p data-i18n="research.memory.desc">
+                Structuring long-term agent memory with selective retention, principled forgetting, and high-fidelity context retrieval—ensuring agents carry forward useful experience without polluting or leaking state.
+              </p>
+            </article>
+          </div>
+        </section>
+
+        <section class="section-block" id="publications" aria-labelledby="publications-heading">
+          <div class="section-head">
+            <h2 class="section-title" id="publications-heading" data-i18n="publications.title">Publications</h2>
+          </div>
+
+          <article class="card pub-card">
+            <span class="pub-watermark" aria-hidden="true">AAAI ’27</span>
+            <div class="pub-meta">
+              <span class="mono-badge badge-venue">AAAI 2027</span>
+              <span class="pub-type" data-i18n="publications.aaai.type">Conference Paper</span>
             </div>
-            <p class="education-note">One campus, many questions, and a lot still to discover 🌱</p>
-          </div>
-        </section>
-
-        <section class="content-section research-section" id="research" aria-labelledby="research-title">
-          <div class="section-marker"><span>03</span><span>research</span></div>
-          <div class="section-copy">
-            <h2 id="research-title">The things I’m<br><em>thinking about.</em></h2>
-            <p class="research-intro">My current work is moving toward AI agents that are more reliable, more aware of their boundaries, and better at carrying useful context forward.</p>
-            <div class="research-grid">
-              <article class="research-card sky-card"><span class="card-icon">🛡️</span><span class="card-number">01</span><h3>Agent Safety</h3><p>How can agents act usefully while respecting constraints, uncertainty, and the people around them?</p><a href="#contact" aria-label="Contact Jie about Agent Safety">↗</a></article>
-              <article class="research-card pink-card"><span class="card-icon">🧠</span><span class="card-number">02</span><h3>Agent Memory</h3><p>How should an agent remember the right things, use them well, and let go when it should?</p><a href="#contact" aria-label="Contact Jie about Agent Memory">↗</a></article>
-              <article class="research-card white-card"><span class="card-icon">🔎</span><span class="card-number">03</span><h3>LLMs &amp; RAG</h3><p>Understanding how language models retrieve context and turn it into helpful action.</p><a href="#contact" aria-label="Contact Jie about LLMs and RAG">↗</a></article>
+            <h3 class="pub-title">Efficient Cross-Architecture Knowledge Transfer for Low-Resource LLMs</h3>
+            <p class="pub-authors" data-i18n-html="publications.aaai.authors"><strong>Jie Liu</strong>, <em>et al.</em></p>
+            <p class="pub-venue" data-i18n="publications.aaai.venue">Proceedings of the AAAI Conference on Artificial Intelligence (AAAI), 2027</p>
+            <p class="pub-summary" data-i18n="publications.aaai.summary">
+              Explores lightweight, architecture-agnostic mechanisms to transfer capabilities across heterogeneous language models under low-resource constraints.
+            </p>
+            <div class="pub-actions">
+              <button type="button" class="action-btn" id="bibtex-toggle" aria-expanded="false" aria-controls="bibtex-drawer" data-i18n="publications.bibtexBtn">
+                BibTeX
+              </button>
             </div>
+            <div class="bibtex-drawer" id="bibtex-drawer" hidden>
+              <div class="bibtex-bar">
+                <span class="bibtex-label">BibTeX</span>
+                <button type="button" class="copy-bib-btn" id="copy-bib-btn" data-i18n="publications.copyBtn">Copy</button>
+              </div>
+              <pre class="bibtex-code"><code id="bibtex-text">@inproceedings{liu2027efficient,
+  title={Efficient Cross-Architecture Knowledge Transfer for Low-Resource LLMs},
+  author={Liu, Jie and others},
+  booktitle={Proceedings of the AAAI Conference on Artificial Intelligence (AAAI)},
+  year={2027}
+}</code></pre>
+            </div>
+          </article>
+        </section>
+
+        <section class="section-block" id="internships" aria-labelledby="internships-heading">
+          <div class="section-head">
+            <h2 class="section-title" id="internships-heading" data-i18n="internships.title">Internships</h2>
+          </div>
+
+          <article class="card internship-card">
+            <div class="internship-logo">
+              <img src="src/ant-group.svg" alt="Ant Group logo" width="34" height="34">
+            </div>
+            <div class="internship-body">
+              <div class="internship-top">
+                <div>
+                  <h3 class="internship-org" data-i18n="internships.ant.org">Ant Group</h3>
+                  <p class="internship-role" data-i18n="internships.ant.role">Intern</p>
+                </div>
+                <span class="mono-badge badge-period">2026.12 — 2027.XX</span>
+              </div>
+            </div>
+          </article>
+        </section>
+
+        <section class="section-block" id="education" aria-labelledby="education-heading">
+          <div class="section-head">
+            <h2 class="section-title" id="education-heading" data-i18n="education.title">Education</h2>
+          </div>
+
+          <div class="card edu-card">
+            <a class="edu-row" href="https://www.sysu.edu.cn/" target="_blank" rel="noreferrer">
+              <span class="timeline-dot dot-edu" aria-hidden="true"></span>
+              <span class="edu-period">2027 — 2030</span>
+              <div class="edu-info">
+                <strong data-i18n="education.grad.degree">Graduate Study</strong>
+                <span data-i18n="education.grad.school">Sun Yat-sen University</span>
+              </div>
+              <span class="edu-arrow" aria-hidden="true">↗</span>
+            </a>
+
+            <a class="edu-row" href="https://www.sysu.edu.cn/" target="_blank" rel="noreferrer">
+              <span class="timeline-dot dot-edu" aria-hidden="true"></span>
+              <span class="edu-period">2023.09 — 2027.06</span>
+              <div class="edu-info">
+                <strong data-i18n="education.undergrad.degree">Undergraduate Student</strong>
+                <span data-i18n="education.undergrad.school">School of Cyber Science and Technology · Sun Yat-sen University</span>
+              </div>
+              <span class="edu-arrow" aria-hidden="true">↗</span>
+            </a>
           </div>
         </section>
 
-        <section class="contact-section" id="contact" aria-labelledby="contact-title">
-          <div><p class="eyebrow"><span>✦</span> Say hello</p><h2 id="contact-title">Let’s talk about<br><em>agents &amp; ideas.</em> 💬</h2></div>
-          <div class="contact-copy"><p>I’m always happy to exchange notes, talk about research, or hear how you think about the future of AI.</p><a class="contact-link" href="mailto:liuj869@mail2.sysu.edu.cn">liuj869@mail2.sysu.edu.cn <span>↗</span></a><a class="contact-link" href="https://github.com/shen-baise">github.com/shen-baise <span>↗</span></a></div>
-        </section>
+        <footer class="site-footer">
+          <span data-i18n="footer.copy">© 2026 Jie Liu · Sun Yat-sen University</span>
+          <a href="#top" data-i18n="footer.top">Back to top ↑</a>
+        </footer>
       </main>
-
-      <footer class="site-footer"><span>Made with curiosity ✦</span><span>Jie Liu · SYSU</span><a href="#top">back to top ↑</a></footer>
     </div>
   </body>
 </html>
